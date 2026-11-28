@@ -227,13 +227,13 @@ STICKY = (f'<div class="sticky" id="ad-sticky"><button class="x" id="ad-x" type=
           if AD["sticky"] else "")
 
 EARLY = ("<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');"
-         "document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>")
+         "document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-glass',localStorage.getItem('glass')||'on')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>")
 
 HEAD_COMMON = """<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#080812">"""
+<meta name="theme-color" content="#0a0b1e">"""
 
 TEMPLATE = """<!DOCTYPE html>
 <html lang="{{lang}}" dir="{{dir}}">
@@ -266,7 +266,7 @@ TEMPLATE = """<!DOCTYPE html>
 <main class="wrap">
   <div class="top">
     <nav class="langs" aria-label="Language">{{langs}}</nav>
-    <button class="tbtn" id="theme" type="button" aria-label="Theme"></button>
+    <div class="ctl"><button class="tbtn" id="glass" type="button" aria-label="Liquid glass" title="Liquid glass">\u25D0</button><button class="tbtn" id="theme" type="button" aria-label="Theme"></button></div>
   </div>
   <nav class="tools" aria-label="Tools">{{tools}}</nav>
   <h1>{{h1}}</h1>
@@ -423,7 +423,7 @@ LEGAL = {
 "privacy": ("Privacy Policy", "How Saatik handles your data.", [
     ("What we collect", "You do not need an account to use this site. We do not ask for your name, email or phone number, and we do not keep the TikTok links you paste or the videos you download."),
     ("Server logs", "Like most websites, our server may temporarily process your IP address and basic request details (such as time and browser type) to keep the site working, limit abuse and fix errors."),
-    ("Cookies and advertising", "This site shows ads to cover its running costs. Our advertising partners may use cookies or similar technologies to show ads and measure how they perform. These partners have their own privacy policies, and we do not control the data they collect. You can limit or delete cookies in your browser settings."),
+    ("Cookies and advertising", "This site shows ads to cover its running costs. Our advertising partners may use cookies or similar technologies to show ads and measure how they perform. These partners, which may include Google and other ad networks, have their own privacy policies, and we do not control the data they collect. Google uses cookies to show ads based on your visits to this and other sites, and you can opt out of personalised advertising in your Google Ads Settings. You can also limit or delete cookies in your browser settings."),
     ("Your preferences", "Your light or dark theme choice is saved in your own browser so the site remembers it. It is not sent to us."),
     ("Third-party services", "To prepare a download, the TikTok link you paste is sent to a third-party service that finds the media file. Our hosting provider also processes requests to run the site."),
     ("Children", "This site is not meant for children under 13, and we do not knowingly collect information from them."),

@@ -18,6 +18,18 @@
   };
   paint();
 
+  // liquid glass toggle
+  const gb = $('#glass');
+  function paintG() { gb.setAttribute('aria-pressed', String(root.dataset.glass !== 'off')); }
+  gb.onclick = () => {
+    const n = root.dataset.glass === 'off' ? 'on' : 'off';
+    root.dataset.glass = n;
+    try { localStorage.setItem('glass', n); } catch {}
+    paintG();
+  };
+  if (!root.dataset.glass) root.dataset.glass = 'on';
+  paintG();
+
   // labels
   $('#b-hd').textContent = T.hd; $('#b-sd').textContent = T.sd;
   $('#b-mp3').textContent = T.mp3; $('#b-all').textContent = T.all;
