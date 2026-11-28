@@ -1,7 +1,18 @@
 // Cloudflare Worker version of server.js
 // - /api/info and /api/download are handled here
 // - everything else (pages, css, js, sitemap...) is served from /public as static assets
-const API = 'https://www.tikwm.com/api/?hd=1&url=';
+
+const HOSTS = ['https://www.tikwm.com/api/', 'https://tikwm.com/api/'];
+const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
+function post(i, url) {
+  return fetch(HOSTS[i % 2], {
+    method: 'POST',
+    body: new URLSearchParams({ url, hd: '1' }),
+    signal: AbortSignal.timeout(15000),
+    headers: { 'user-agent': UA, 'content-type': 'application/x-www-form-urlencoded; charset=UTF-8', origin: 'https://www.tikwm.com', referer: 'https://www.tikwm.com/' }
+  });
+}
+
 const ALLOWED = /(^|\.)(tikwm\.com|tiktokcdn\.com|tiktokcdn-us\.com|muscdn\.com)$/;
 const abs = p => (!p ? null : p.startsWith('http') ? p : 'https://www.tikwm.com' + p);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -31,22 +42,21 @@ async function safeFetch(url, hops = 0) {
 
 // Look the post up: retry when the provider says "slow down", never swallow the real reason
 async function lookup(url) {
-  for (let i = 0; i < 3; i++) {
+  let why = 'unknown';
+  for (let i = 0; i < 4; i++) {
     try {
-      const r = await fetch(API + encodeURIComponent(url), {
-        signal: AbortSignal.timeout(15000),
-        headers: { 'user-agent': 'Mozilla/5.0 (compatible; SaatikBot/1.0)' }
-      });
+      const r = await post(i, url);
       const text = await r.text();
       let j;
-      try { j = JSON.parse(text); } catch { console.error('lookup: not JSON, status', r.status, text.slice(0, 120)); await sleep(1100); continue; }
+      try { j = JSON.parse(text); } catch { why = 'http' + r.status; console.error('lookup: not JSON, status', r.status, text.slice(0, 120)); await sleep(1100); continue; }
       if (j.data) return j.data;
+      why = String(j.msg || 'provider').slice(0, 40);
       console.error('lookup: provider said', j.code, j.msg);
-      if (/limit|busy|try again/i.test(String(j.msg || ''))) { await sleep(1200); continue; }
+      if (/limit|busy|try again|frequen/i.test(String(j.msg || ''))) { await sleep(1300); continue; }
       return null; // post really not available
-    } catch (e) { console.error('lookup: request failed:', e.message); await sleep(500); }
+    } catch (e) { why = 'net:' + (e.name || 'err'); console.error('lookup: request failed:', e.message); await sleep(500); }
   }
-  throw new Error('upstream unavailable');
+  const err = new Error('upstream unavailable'); err.why = why; throw err;
 }
 
 async function info(url) {
@@ -80,8 +90,8 @@ async function info(url) {
       }
     } catch {}
     return res;
-  } catch {
-    return json({ code: 'busy', error: 'The service is busy. Try again in a moment.' }, 502);
+  } catch (e) {
+    return json({ code: 'busy', why: (e && e.why) || 'error', error: 'The service is busy. Try again in a moment.' }, 502);
   }
 }
 

@@ -89,7 +89,7 @@
     try {
       const r = await fetch('/api/info?url=' + encodeURIComponent(v));
       const d = await r.json();
-      if (!r.ok) { const e = new Error(T.err[d.code] || T.err.generic); e.known = true; throw e; }
+      if (!r.ok) { const e = new Error((T.err[d.code] || T.err.generic) + (d.why ? ' [' + d.why + ']' : '')); e.known = true; throw e; }
       const imgs = d.images || [];
       const name = (d.author || 'tiktok') + '-' + Date.now().toString().slice(-5);
       lastName = name;
