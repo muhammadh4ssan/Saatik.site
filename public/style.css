@@ -97,3 +97,48 @@ h1{font-size:32px;letter-spacing:-.02em}
 :root[data-glass="off"] .orb{opacity:.18}
 @media (prefers-reduced-motion:no-preference){.orb{animation:drift 16s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(36px,28px) scale(1.08)}}}
 @media (max-width:420px){h1{font-size:27px}}
+
+/* ===== v3: studio layout + four looks ===== */
+.ctl{position:relative}
+.sheet{position:absolute;inset-inline-end:0;top:52px;z-index:30;display:flex;flex-direction:column;gap:4px;min-width:150px;padding:8px;border-radius:20px;background:var(--solid);border:1px solid var(--edge);box-shadow:0 18px 40px var(--shadow)}
+.sheet[hidden]{display:none}
+.sheet button{padding:11px 14px;border-radius:14px;border:0;background:transparent;color:var(--tx);font:inherit;font-weight:600;text-align:start;cursor:pointer}
+.sheet button[aria-pressed="true"]{background:linear-gradient(120deg,var(--g1),var(--g2));color:#07070f}
+h1,.lead{text-align:center}.chips{justify-content:center}
+h1{font-size:36px;letter-spacing:-.03em;margin-top:18px}
+.box{padding:14px}
+.box .in{padding:6px;border-radius:999px;border:1px solid var(--edge);background:var(--field);margin-bottom:12px}
+.box .in input{border:0;background:transparent;border-radius:999px;padding:13px 16px}
+.box .in .btn{border-radius:999px;padding:12px 20px}
+.go{padding:17px;font-size:18px;border-radius:999px}
+.hist{margin-top:16px;padding:16px 16px 10px}
+.hist[hidden]{display:none}
+.hist h2{margin:0 0 10px;font-size:15px;color:var(--mut);font-weight:600}
+.hrow{display:flex;align-items:center;gap:12px;width:100%;padding:8px;margin-bottom:6px;border-radius:16px;border:1px solid var(--edge);background:var(--chip);color:var(--tx);font:inherit;font-size:14px;text-align:start;cursor:pointer}
+.hrow img{width:40px;height:52px;object-fit:cover;border-radius:10px;flex:none;background:var(--field)}
+.hrow span{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+:root:not([data-look="liquid"]) .orb,:root:not([data-look="liquid"]) .glass::before{display:none}
+:root:not([data-look="liquid"]) .glass,:root:not([data-look="liquid"]) .sponsor,:root:not([data-look="liquid"]) .tbtn,:root:not([data-look="liquid"]) .langs a,:root:not([data-look="liquid"]) .tools a{backdrop-filter:none;-webkit-backdrop-filter:none}
+:root:not([data-look="liquid"]) body{background:var(--bg)}
+:root:not([data-look="liquid"]) #theme{display:none}
+:root:not([data-look="liquid"]) .go{background:var(--g1);box-shadow:none}
+:root:not([data-look="liquid"]) .glass{background:var(--glass);box-shadow:0 8px 24px var(--shadow)}
+
+/* Pop */
+:root[data-look="pop"]{--bg:#ffd93b;--bg2:#ffd93b;--tx:#111;--mut:rgba(17,17,17,.78);--cy:#0034d1;--g1:#ff5c8a;--g2:#ff5c8a;--glass:#fff;--edge:#111;--shadow:#111;--field:#fff;--chip:#fff;--solid:#fff;color-scheme:light}
+:root[data-look="pop"] .glass{border:3px solid #111;border-radius:24px;box-shadow:6px 6px 0 #111}
+:root[data-look="pop"] .sponsor,:root[data-look="pop"] .tbtn,:root[data-look="pop"] .btn,:root[data-look="pop"] .langs a,:root[data-look="pop"] .tools a,:root[data-look="pop"] .chips li,:root[data-look="pop"] .hrow,:root[data-look="pop"] .box .in{border:2.5px solid #111}
+:root[data-look="pop"] .btn:active,:root[data-look="pop"] .go:active{transform:translate(2px,2px)}
+:root[data-look="pop"] .go{border:3px solid #111;box-shadow:4px 4px 0 #111}
+:root[data-look="pop"] h1{font-weight:800;text-transform:none}
+:root[data-look="pop"] .sheet{border:3px solid #111;box-shadow:5px 5px 0 #111}
+
+/* Night */
+:root[data-look="night"]{--bg:#000;--bg2:#000;--tx:#f2f2f2;--mut:#a0a0a0;--cy:#c6ff3d;--g1:#c6ff3d;--g2:#7dffa0;--glass:#0e0e0e;--edge:#2a2a2a;--shadow:rgba(0,0,0,.7);--field:#161616;--chip:#1c1c1c;--solid:#101010;color-scheme:dark}
+:root[data-look="night"] .glass{border-radius:20px}
+
+/* Clean */
+:root[data-look="clean"]{--bg:#f6f7fb;--bg2:#f6f7fb;--tx:#101828;--mut:#5a6577;--cy:#2540ff;--g1:#2540ff;--g2:#5b7bff;--glass:#fff;--edge:#e2e6ee;--shadow:rgba(16,24,40,.08);--field:#f1f3f8;--chip:#eef1f7;--solid:#fff;color-scheme:light}
+:root[data-look="clean"] .glass{border-radius:18px}
+:root[data-look="clean"] .go,:root[data-look="clean"] .btn.main,:root[data-look="clean"] .acts .main,:root[data-look="clean"] .langs a[aria-current="page"],:root[data-look="clean"] .tools a[aria-current="page"],:root[data-look="clean"] .sheet button[aria-pressed="true"]{color:#fff}
+@media (max-width:420px){h1{font-size:29px}}

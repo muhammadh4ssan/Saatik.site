@@ -33,7 +33,7 @@ L = {
             ("Does it work on iPhone, Android and PC?", "Yes. It works in any modern browser on iPhone, Android, Windows and Mac.")],
     T=dict(first="Paste a TikTok link first.", getting="Getting your file...", clip="Allow clipboard access, or paste the link manually.",
            hd="Download HD video", sd="Download video", mp3="Download MP3", all="Download all photos",
-           photo="photo", photos="photos", save="Save", toLight="Switch to light theme", toDark="Switch to dark theme",
+           photo="photo", photos="photos", save="Save", recent="Recent", toLight="Switch to light theme", toDark="Switch to dark theme",
            err=dict(invalid="Paste a valid TikTok link.", notfound="Post not found. It may be private or removed.",
                     busy="The service is busy. Try again in a moment.", generic="Something went wrong.")),
     pages=dict(
@@ -68,7 +68,7 @@ L = {
             ("کیا یہ iPhone، Android اور کمپیوٹر پر چلتا ہے؟", "جی ہاں، یہ ہر جدید براؤزر میں iPhone، Android، Windows اور Mac پر چلتا ہے۔")],
     T=dict(first="پہلے TikTok لنک پیسٹ کریں۔", getting="آپ کی فائل تیار ہو رہی ہے...", clip="کلپ بورڈ کی اجازت دیں، یا لنک خود پیسٹ کریں۔",
            hd="HD ویڈیو ڈاؤن لوڈ کریں", sd="ویڈیو ڈاؤن لوڈ کریں", mp3="MP3 ڈاؤن لوڈ کریں", all="تمام تصاویر ڈاؤن لوڈ کریں",
-           photo="تصویر", photos="تصاویر", save="محفوظ کریں", toLight="لائٹ تھیم پر جائیں", toDark="ڈارک تھیم پر جائیں",
+           photo="تصویر", photos="تصاویر", save="محفوظ کریں", recent="حالیہ", toLight="لائٹ تھیم پر جائیں", toDark="ڈارک تھیم پر جائیں",
            err=dict(invalid="درست TikTok لنک پیسٹ کریں۔", notfound="پوسٹ نہیں ملی۔ ہو سکتا ہے وہ پرائیویٹ ہو یا ہٹا دی گئی ہو۔",
                     busy="سروس مصروف ہے۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔", generic="کچھ غلط ہو گیا۔")),
     pages=dict(
@@ -103,7 +103,7 @@ L = {
             ("क्या यह iPhone, Android और कंप्यूटर पर चलता है?", "हाँ, यह हर आधुनिक ब्राउज़र में iPhone, Android, Windows और Mac पर चलता है।")],
     T=dict(first="पहले TikTok लिंक पेस्ट करें।", getting="आपकी फ़ाइल तैयार हो रही है...", clip="क्लिपबोर्ड की अनुमति दें, या लिंक खुद पेस्ट करें।",
            hd="HD वीडियो डाउनलोड करें", sd="वीडियो डाउनलोड करें", mp3="MP3 डाउनलोड करें", all="सभी फ़ोटो डाउनलोड करें",
-           photo="फ़ोटो", photos="फ़ोटो", save="सेव करें", toLight="लाइट थीम पर जाएँ", toDark="डार्क थीम पर जाएँ",
+           photo="फ़ोटो", photos="फ़ोटो", save="सेव करें", recent="हाल के", toLight="लाइट थीम पर जाएँ", toDark="डार्क थीम पर जाएँ",
            err=dict(invalid="सही TikTok लिंक पेस्ट करें।", notfound="पोस्ट नहीं मिली। हो सकता है वह प्राइवेट हो या हटा दी गई हो।",
                     busy="सेवा व्यस्त है। थोड़ी देर बाद फिर कोशिश करें।", generic="कुछ गलत हो गया।")),
     pages=dict(
@@ -138,7 +138,7 @@ L = {
             ("هل تعمل على iPhone وAndroid والكمبيوتر؟", "نعم، تعمل في أي متصفح حديث على iPhone وAndroid وWindows وMac.")],
     T=dict(first="الصق رابط TikTok أولاً.", getting="جارٍ تجهيز الملف...", clip="اسمح بالوصول إلى الحافظة أو الصق الرابط يدوياً.",
            hd="تنزيل فيديو HD", sd="تنزيل الفيديو", mp3="تنزيل MP3", all="تنزيل كل الصور",
-           photo="صورة", photos="صور", save="حفظ", toLight="التبديل إلى الوضع الفاتح", toDark="التبديل إلى الوضع الداكن",
+           photo="صورة", photos="صور", save="حفظ", recent="الأخيرة", toLight="التبديل إلى الوضع الفاتح", toDark="التبديل إلى الوضع الداكن",
            err=dict(invalid="الصق رابط TikTok صالحاً.", notfound="لم يتم العثور على المنشور. قد يكون خاصاً أو محذوفاً.",
                     busy="الخدمة مشغولة. حاول مرة أخرى بعد قليل.", generic="حدث خطأ ما.")),
     pages=dict(
@@ -227,7 +227,7 @@ STICKY = (f'<div class="sticky" id="ad-sticky"><button class="x" id="ad-x" type=
           if AD["sticky"] else "")
 
 EARLY = ("<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');"
-         "document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-glass',localStorage.getItem('glass')||'on')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>")
+         "document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-look',localStorage.getItem('look')||'liquid')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>")
 
 HEAD_COMMON = """<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -266,7 +266,7 @@ TEMPLATE = """<!DOCTYPE html>
 <main class="wrap">
   <div class="top">
     <nav class="langs" aria-label="Language">{{langs}}</nav>
-    <div class="ctl"><button class="tbtn" id="glass" type="button" aria-label="Liquid glass" title="Liquid glass">\u25D0</button><button class="tbtn" id="theme" type="button" aria-label="Theme"></button></div>
+    <div class="ctl"><button class="tbtn" id="looks" type="button" aria-label="Looks" aria-haspopup="true" aria-expanded="false">&#9672;</button><button class="tbtn" id="theme" type="button" aria-label="Theme"></button><div class="sheet" id="sheet" hidden><button type="button" data-look="liquid">Liquid</button><button type="button" data-look="pop">Pop</button><button type="button" data-look="night">Night</button><button type="button" data-look="clean">Clean</button></div></div>
   </div>
   <nav class="tools" aria-label="Tools">{{tools}}</nav>
   <h1>{{h1}}</h1>
@@ -284,6 +284,7 @@ TEMPLATE = """<!DOCTYPE html>
     <div id="msg" role="status"></div>
   </section>
 
+  <section class="glass hist" id="hist" hidden><h2 id="hh"></h2><div id="hl"></div></section>
   {{ad_box}}
 
   <section class="glass res" id="res" hidden>
