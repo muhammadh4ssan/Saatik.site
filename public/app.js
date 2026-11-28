@@ -18,19 +18,12 @@
   };
   paint();
 
-  // looks picker
-  const lb = $('#looks'), sheet = $('#sheet');
-  const setSheet = o => { sheet.hidden = !o; lb.setAttribute('aria-expanded', String(o)); };
-  lb.onclick = e => { e.stopPropagation(); setSheet(sheet.hidden); };
-  document.addEventListener('click', () => setSheet(false));
-  const paintL = () => sheet.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.look === root.dataset.look)));
-  sheet.querySelectorAll('button').forEach(x => x.onclick = () => {
-    root.dataset.look = x.dataset.look;
-    try { localStorage.setItem('look', x.dataset.look); } catch {}
-    paintL(); setSheet(false);
-  });
-  if (!root.dataset.look) root.dataset.look = 'liquid';
-  paintL();
+  // language sheet
+  const lb = $('#lang'), ls = $('#lsheet');
+  const setL = o => { ls.hidden = !o; lb.setAttribute('aria-expanded', String(o)); };
+  lb.onclick = e => { e.stopPropagation(); setL(ls.hidden); };
+  document.addEventListener('click', () => setL(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setL(false); });
 
   // recent history
   const hist = $('#hist'), hl = $('#hl'); $('#hh').textContent = T.recent || 'Recent';

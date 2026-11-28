@@ -15,7 +15,7 @@ PAGES = ["video", "mp3", "photo"]
 SLUG = {"video": "", "mp3": "tiktok-mp3-downloader", "photo": "tiktok-photo-downloader"}
 
 FONTS = {
-    "en": "family=Outfit:wght@400;600;700",
+    "en": "family=Bricolage+Grotesque:wght@500;700;800",
     "ur": "family=Noto+Naskh+Arabic:wght@400;600;700",
     "ar": "family=Noto+Naskh+Arabic:wght@400;600;700",
     "hi": "family=Noto+Sans+Devanagari:wght@400;600;700",
@@ -227,7 +227,7 @@ STICKY = (f'<div class="sticky" id="ad-sticky"><button class="x" id="ad-x" type=
           if AD["sticky"] else "")
 
 EARLY = ("<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');"
-         "document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-look',localStorage.getItem('look')||'liquid')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>")
+         "document.documentElement.setAttribute('data-theme',t);0}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>")
 
 HEAD_COMMON = """<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -264,11 +264,7 @@ TEMPLATE = """<!DOCTYPE html>
 <body>
 <div class="orb o1"></div><div class="orb o2"></div>
 <main class="wrap">
-  <div class="top">
-    <nav class="langs" aria-label="Language">{{langs}}</nav>
-    <div class="ctl"><button class="tbtn" id="looks" type="button" aria-label="Looks" aria-haspopup="true" aria-expanded="false">&#9672;</button><button class="tbtn" id="theme" type="button" aria-label="Theme"></button><div class="sheet" id="sheet" hidden><button type="button" data-look="liquid">Liquid</button><button type="button" data-look="pop">Pop</button><button type="button" data-look="night">Night</button><button type="button" data-look="clean">Clean</button></div></div>
-  </div>
-  <nav class="tools" aria-label="Tools">{{tools}}</nav>
+  {{dock}}
   <h1>{{h1}}</h1>
   <p class="lead">{{lead}}</p>
   <ul class="chips">{{chips}}</ul>
@@ -354,6 +350,31 @@ def fill(t, rep):
     return t
 
 
+SHORT = {"en": ("Video", "MP3", "Photos"), "ur": ("ویڈیو", "MP3", "تصاویر"), "hi": ("वीडियो", "MP3", "फोटो"), "ar": ("فيديو", "MP3", "صور")}
+ICON = {
+    "video": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9.5v5l4.2-2.5z"/></svg>',
+    "mp3": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>',
+    "photo": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></svg>',
+}
+GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>'
+
+
+def dock(lang, page):
+    c = L[lang]
+    tools = "".join(
+        f'<a class="dt" href="{path(lang, q)}" aria-label="{esc(c["nav"][q])}"' + (' aria-current="page"' if q == page else "") +
+        f'>{ICON[q]}<span>{esc(SHORT[lang][i])}</span></a>' for i, q in enumerate(PAGES))
+    langs = "".join(
+        f'<a href="{path(l, page)}" hreflang="{l}" lang="{l}"' + (' aria-current="page"' if l == lang else "") + f">{esc(L[l]['name'])}</a>"
+        for l in LANGS)
+    return (f'<header class="dockbar"><nav class="dock" aria-label="Main">'
+            f'<a class="brand" href="{path(lang, "video")}"><i></i><b>Saatik</b></a>'
+            f'<div class="dtools">{tools}</div>'
+            f'<div class="dsys"><div class="lw"><button class="dbtn" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">{GLOBE}<span>{lang.upper()}</span></button>'
+            f'<div class="lsheet" id="lsheet" hidden>{langs}</div></div>'
+            f'<button class="dbtn" id="theme" type="button" aria-label="Theme"></button></div></nav></header>')
+
+
 def build_page(lang, page):
     c = L[lang]
     p = c["pages"][page]
@@ -376,7 +397,7 @@ def build_page(lang, page):
     out_file(lang, page).write_text(fill(TEMPLATE, {
         "lang": lang, "dir": c["dir"], "title": esc(p["title"]), "early": EARLY, "desc": esc(p["desc"]),
         "canonical": url, "hreflang": alts, "domain": DOMAIN, "locale": c["locale"], "headcommon": HEAD_COMMON,
-        "font": FONTS[lang], "ads": AD["head"], "jsonld": jsonld, "langs": langs, "tools": tools,
+        "font": FONTS[lang], "dock": dock(lang, page), "ads": AD["head"], "jsonld": jsonld, "langs": langs, "tools": tools,
         "h1": esc(p["h1"]), "lead": esc(p["lead"]),
         "chips": "".join(f"<li>{esc(x)}</li>" for x in c["chips"]),
         "ad_top": slot("top"), "ad_box": slot("box"), "ad_bottom": slot("bottom"), "sticky": STICKY,
